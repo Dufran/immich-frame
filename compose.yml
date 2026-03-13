@@ -12,11 +12,11 @@ services:
     environment:
       - TZ=${TZ}
       - ImmichServerUrl=${IMMICH_SERVER_URL}
-      - ApiKey=${IMMICH_API_KEY}"
-      - Albums=${IMMICH_ALBUMS}"
-      - PrimaryColor=#FFFFFF"
-      - ClockFormat=HH:mm"
-      - PhotoDateFormat=yyyy-MM-dd"
+      - ApiKey=${IMMICH_API_KEY}
+      - Albums=${IMMICH_ALBUMS}
+      - PrimaryColor=#FFFFFF
+      - ClockFormat=HH:mm
+      - PhotoDateFormat=yyyy-MM-dd
     depends_on:
       - immichframe-ts
     restart: unless-stopped
