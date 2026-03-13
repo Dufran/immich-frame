@@ -1,0 +1,37 @@
+configs:
+  immichframe-ts-serve:
+    content: |
+      { "TCP": { "443": { "HTTPS": true } },
+        "Web": { "$${TS_CERT_DOMAIN}:443": { "Handlers": { "/": { "Proxy": "http://127.0.0.1:8080" } } } },
+        "AllowFunnel": { "$${TS_CERT_DOMAIN}:443": false } }
+services:
+  immichframe:
+    container_name: immichframe
+    image: ghcr.io/immichframe/immichframe:latest
+    network_mode: service:immichframe-ts
+    environment:
+      - TZ=${TZ}
+      - ImmichServerUrl=${IMMICH_SERVER_URL}
+      - ApiKey=${IMMICH_API_KEY}"
+      - Albums=${IMMICH_ALBUMS}"
+      - PrimaryColor=#FFFFFF"
+      - ClockFormat=HH:mm"
+      - PhotoDateFormat=yyyy-MM-dd"
+    depends_on:
+      - immichframe-ts
+    restart: unless-stopped
+  immichframe-ts:
+    container_name: immichframe-ts
+    image: tailscale/tailscale:latest
+    hostname: immichframe-ts
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_SERVE_CONFIG=/config/serve.json
+      - TS_USERSPACE=true
+    volumes:
+      - "/mnt/data/photos/immich/immichframe/ts:/var/lib/tailscale"
+    configs:
+      - source: immichframe-ts-serve
+        target: /config/serve.json
+    restart: unless-stopped
