@@ -16,6 +16,7 @@ services:
       - Albums=${IMMICH_ALBUMS}
       - PrimaryColor=#FFFFFF
       - ClockFormat=HH:mm
+      - RefreshAlbumPeopleInterval=1 
       - PhotoDateFormat=yyyy-MM-dd
     depends_on:
       - immichframe-ts
